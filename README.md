@@ -19,6 +19,34 @@ This is an independent desktop wrapper, not an official WhatsApp product. It doe
   - Navigation restricted to official WhatsApp domains (`*.whatsapp.com`, `*.whatsapp.net`); external links safely open in the default macOS browser via `shell.openExternal`.
   - Origin-verified permission handler restricting permissions (`notifications`, `media`, clipboard, fullscreen) exclusively to `https://web.whatsapp.com`.
 
+## System architecture
+
+```mermaid
+flowchart TD
+    UI["React account sidebar and settings"] --> IPC["Restricted preload / contextBridge API"]
+    IPC --> MAIN["Electron main process and IPC validation"]
+    MAIN --> REG["Account registry: local persistent profiles"]
+    MAIN --> VM["View manager and navigation policy"]
+    VM --> A["WebContentsView: account A"]
+    VM --> B["WebContentsView: account B"]
+    A --> PA["Separate persistent Chromium partition A"]
+    B --> PB["Separate persistent Chromium partition B"]
+    A --> WA["Official WhatsApp Web"]
+    B --> WA
+```
+
+The account shell manages local account metadata, view attachment, session lifecycle and navigation. The embedded official web application handles messaging and authentication; the desktop wrapper does not read chat content.
+
+## Demonstration and current status
+
+- Launch the app on a supported Mac, add two accounts, and switch between their separate views.
+- Review account management and keyboard shortcuts without pairing any personal account.
+- With disposable test accounts, verify that each session remains isolated, then close and reopen the app to check persistence.
+
+The existing progress log records successful live embedding and separate-account authentication, plus a historical run with 14 passing tests, successful type-checking and successful production bundling. The updated persistence behavior still needs a fresh manual macOS restart test. These results describe the recorded milestone, not a new test run.
+
+For documentation screenshots, use unpaired or dedicated test profiles. Never include a scannable pairing QR code, account identifier, phone number, contact list or conversation in a public issue or README.
+
 ## Project Structure
 
 ```text
