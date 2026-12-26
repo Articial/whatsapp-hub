@@ -2,6 +2,12 @@
 
 A native-feeling, local-first macOS multi-account WhatsApp desktop client built with **Electron**, **TypeScript**, **React**, and **Vite**, powered by Electron's modern `WebContentsView` architecture.
 
+## What it does
+
+WhatsApp Hub is designed for people who manage multiple WhatsApp identities on one Mac and want a single desktop workspace rather than several browser windows. It provides an account sidebar, persistent account profiles and quick switching between separate official WhatsApp Web sessions.
+
+This is an independent desktop wrapper, not an official WhatsApp product. It does not implement the WhatsApp messaging protocol or promise availability beyond what the official web application supports. See [PROGRESS.md](PROGRESS.md) for verified milestones and limitations.
+
 ## Architecture Overview
 
 - **Multi-Account Isolation (`WebContentsView` + Persistent Partitions):**
